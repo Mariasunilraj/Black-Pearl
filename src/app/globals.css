@@ -1,26 +1,97 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-obsidian: #fbfaf6;
+  --bg-obsidian-elevated: #efe6d8;
+  --bg-charcoal: #e4d8c8;
+  --bg-charcoal-soft: #f4eee5;
+  --accent-copper: #b4481a;
+  --accent-copper-bright: #c45d2b;
+  --accent-copper-muted: #8f3716;
+  --text-ivory: #1e1a17;
+  --text-ivory-muted: #4e453e;
+  --text-ash: #756b62;
+  --border-hairline: rgba(30, 26, 23, 0.12);
+  --border-copper: rgba(180, 72, 26, 0.3);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--bg-obsidian);
+  --color-obsidian-elevated: var(--bg-obsidian-elevated);
+  --color-charcoal: var(--bg-charcoal);
+  --color-charcoal-soft: var(--bg-charcoal-soft);
+  --color-copper: var(--accent-copper);
+  --color-copper-bright: var(--accent-copper-bright);
+  --color-copper-muted: var(--accent-copper-muted);
+  --color-ivory: var(--text-ivory);
+  --color-ivory-muted: var(--text-ivory-muted);
+  --color-ash: var(--text-ash);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-copper: var(--border-copper);
+  --color-palm: #2f5d46;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ember-glow { background: radial-gradient(circle, rgba(180,72,26,.18), rgba(180,72,26,0) 68%); }
+.fibre-texture { background-image: repeating-linear-gradient(115deg, rgba(78,69,62,.035) 0 1px, transparent 1px 9px); }
+
+/* Small, consistent softening for the industrial UI language. */
+:where(button, input, textarea, select, article, .border, [class*="border-hairline"], [class*="border-copper"]) {
+  border-radius: 6px;
+}
+
+::selection {
+  background-color: rgba(184, 115, 51, 0.32);
+  color: #f4efe6;
+}
+
+/* Subtle architectural grid overlay for industrial sections */
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 239, 230, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 239, 230, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Refined hairline border utility */
+.border-hairline {
+  border-color: var(--border-hairline);
+}
+
+.border-hairline-copper {
+  border-color: var(--border-copper);
+}
+
+/* Subtle copper ember glow for 3D stage backdrop */
+.radial-copper-ember {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(184, 115, 51, 0.14) 0%,
+    rgba(184, 115, 51, 0.04) 38%,
+    rgba(7, 7, 9, 0) 70%
+  );
 }
