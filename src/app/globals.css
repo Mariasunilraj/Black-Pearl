@@ -58,6 +58,7 @@ body {
 
 .ember-glow { background: radial-gradient(circle, rgba(180,72,26,.18), rgba(180,72,26,0) 68%); }
 .fibre-texture { background-image: repeating-linear-gradient(115deg, rgba(78,69,62,.035) 0 1px, transparent 1px 9px); }
+.photo-panel { background: radial-gradient(circle at 38% 35%, #5a4030 0 9%, transparent 10%), radial-gradient(circle at 65% 56%, #2a211c 0 16%, transparent 17%), linear-gradient(135deg, #d8c3a8, #564236 55%, #1e1a17); }
 
 /* Small, consistent softening for the industrial UI language. */
 :where(button, input, textarea, select, article, .border, [class*="border-hairline"], [class*="border-copper"]) {
