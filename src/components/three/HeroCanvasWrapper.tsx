@@ -55,6 +55,17 @@ export function HeroCanvasWrapper() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => {
+      if (containerRef.current && !reducedMotion) {
+        const amount = Math.min(window.scrollY * 0.12, 90);
+        containerRef.current.style.transform = `translate3d(${amount}px, ${amount * -0.22}px, 0)`;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [reducedMotion]);
+
   return (
     <div ref={containerRef} className="relative h-full w-full">
       {reducedMotion ? (
