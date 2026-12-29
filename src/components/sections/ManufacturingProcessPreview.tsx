@@ -1,4 +1,5 @@
 ﻿import { MANUFACTURING_STAGES } from "@/data/blackpearl";
+import { PROCESS_STAGE_PHOTOS } from "@/data/photos";
 
 const PHASE_ACCENT: Record<string, string> = {
   Intake: "text-ivory-muted border-hairline",
@@ -37,35 +38,46 @@ export function ManufacturingProcessPreview() {
 
         {/* 8-Stage Architectural Grid */}
         <div className="mt-10 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-          {MANUFACTURING_STAGES.map((stage) => (
+          {MANUFACTURING_STAGES.map((stage, index) => (
             <div
               key={stage.step}
-              className="group flex flex-col justify-between bg-obsidian p-6 transition-colors hover:bg-charcoal sm:p-7"
+              className="group flex flex-col justify-between bg-obsidian transition-colors hover:bg-charcoal"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-2xl font-semibold text-copper transition-colors group-hover:text-copper-bright">
-                    {stage.step}
-                  </span>
-                  <span
-                    className={`border px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] uppercase ${
-                      PHASE_ACCENT[stage.phase] ?? "text-ash border-hairline"
-                    }`}
-                  >
-                    {stage.phase}
-                  </span>
+              <div>
+                <div className="relative h-44 w-full overflow-hidden border-b border-hairline bg-charcoal">
+                  <img
+                    src={PROCESS_STAGE_PHOTOS[index]}
+                    alt={`${stage.step} — ${stage.title}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
 
-                <h3 className="font-display text-lg font-medium text-ivory">
-                  {stage.title}
-                </h3>
+                <div className="space-y-4 p-6 sm:p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-2xl font-semibold text-copper transition-colors group-hover:text-copper-bright">
+                      {stage.step}
+                    </span>
+                    <span
+                      className={`border px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] uppercase ${
+                        PHASE_ACCENT[stage.phase] ?? "text-ash border-hairline"
+                      }`}
+                    >
+                      {stage.phase}
+                    </span>
+                  </div>
 
-                <p className="text-sm leading-relaxed text-ivory-muted">
-                  {stage.description}
-                </p>
+                  <h3 className="font-display text-lg font-medium text-ivory">
+                    {stage.title}
+                  </h3>
+
+                  <p className="text-sm leading-relaxed text-ivory-muted">
+                    {stage.description}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-6 h-px w-full bg-hairline transition-colors group-hover:bg-copper/50" />
+              <div className="mx-6 mb-6 h-px bg-hairline transition-colors group-hover:bg-copper/50 sm:mx-7" />
             </div>
           ))}
         </div>
