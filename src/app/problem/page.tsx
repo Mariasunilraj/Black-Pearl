@@ -1,0 +1,1 @@
+import { PageShell } from "@/components/layout/PageShell"; import { BusinessPlanSections } from "@/components/sections/BusinessPlanSections"; export default function ProblemPage(){return <PageShell><BusinessPlanSections/></PageShell>}
