@@ -1,8 +1,9 @@
 "use client";
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, OrbitControls } from "@react-three/drei";
-import type { Group } from "three";
+import { Float, OrbitControls, Reflector } from "@react-three/drei";
+import type { Group, InstancedMesh } from "three";
+import { Color, Euler, Matrix4, Quaternion, Vector3 } from "three";
 
 function CharcoalBarrel({ position, scale = 1 }: { position: [number, number, number]; scale?: number }) {
   return <group position={position} scale={scale}>
@@ -27,4 +28,6 @@ function CharcoalPieces() {
 }
 function Sparks() { const ref=useRef<Group>(null); useFrame((_,d)=>{if(ref.current) ref.current.position.y=(ref.current.position.y+d*.025)%1.1}); return <group ref={ref}>{[[-1.3,.2,0],[1.25,.4,.1],[-1.05,.8,0],[1.05,1.1,0],[.2,1.35,0]].map((p,i)=><mesh key={i} position={p as [number,number,number]}><sphereGeometry args={[.025,8,8]} /><meshBasicMaterial color="#b4481a" transparent opacity={.6}/></mesh>)}</group>; }
 function Ember() { const ref=useRef<any>(null); useFrame((_,d)=>{if(ref.current) ref.current.scale.y=1+Math.sin(Date.now()*.004)*.08}); return <mesh ref={ref} position={[0,-.45,.25]} scale={[.28,.7,.18]}><sphereGeometry args={[1,12,8]} /><meshBasicMaterial color="#e86b2e" transparent opacity={.12}/></mesh>; }
-export default function HeroCarbonScene() { return <Canvas dpr={[1,1.5]} camera={{position:[0,.25,4],fov:38}} gl={{antialias:true,alpha:true,powerPreference:"low-power"}} shadows className="h-full w-full"><ambientLight intensity={.65} color="#fff8ee"/><directionalLight position={[3,4,3]} intensity={2.8} color="#fff2df" castShadow/><pointLight position={[0,-.8,1.8]} intensity={3.8} distance={4} color="#e86b2e"/><pointLight position={[-2,1,1]} intensity={1.5} distance={4} color="#b4481a"/><Ember/><CharcoalPieces/><Sparks/><OrbitControls enableZoom={false} enablePan={false} minPolarAngle={Math.PI*.3} maxPolarAngle={Math.PI*.7}/></Canvas>; }
+function InstancedCharcoal() { const ref=useRef<InstancedMesh>(null); useFrame((_,d)=>{if(ref.current){ref.current.rotation.y+=d*.06;ref.current.rotation.x=Math.sin(Date.now()*.0005)*.04}}); const matrix=new Matrix4(); const points=[[-1.1,.2,.2],[1.1,.2,.1],[-.5,.7,.3],[.5,.75,.25],[0,-.35,.45],[-.9,-.4,.35],[.9,-.45,.3]]; points.forEach(([x,y,z],i)=>{matrix.compose(new Vector3(x,y,z),new Quaternion().setFromEuler(new Euler(i*.3,i*.5,0)),new Vector3(.22+(i%2)*.08,.14+(i%3)*.04,.1)); if(ref.current) ref.current.setMatrixAt(i,matrix)}); return <instancedMesh ref={ref} args={[undefined,undefined,points.length]}><icosahedronGeometry args={[1,1]} /><meshPhysicalMaterial color={new Color("#211b16")} roughness={.9} metalness={.08} clearcoat={.12} clearcoatRoughness={.7} /></instancedMesh>; }
+function VolumetricBeam() { return <mesh position={[0,1.2,-.5]} rotation={[0,0,Math.PI/2]}><coneGeometry args={[.55,3,24,1,true]} /><meshBasicMaterial color="#e86b2e" transparent opacity={.045} depthWrite={false} blending={2} /></mesh>; }
+export default function HeroCarbonScene() { return <Canvas dpr={[1,1.5]} camera={{position:[0,.25,4],fov:38}} gl={{antialias:true,alpha:true,powerPreference:"low-power"}} shadows onCreated={({gl})=>{gl.toneMappingExposure=1.15}} className="h-full w-full"><ambientLight intensity={.65} color="#fff8ee"/><directionalLight position={[3,4,3]} intensity={2.8} color="#fff2df" castShadow/><pointLight position={[0,-.8,1.8]} intensity={3.8} distance={4} color="#e86b2e"/><pointLight position={[-2,1,1]} intensity={1.5} distance={4} color="#b4481a"/><VolumetricBeam/><Ember/><CharcoalPieces/><InstancedCharcoal/><Sparks/><Reflector args={[4,4]} resolution={256} mirror={.18} mixBlur={8} mixStrength={.45} rotation={[-Math.PI/2,0,0]} position={[0,-.75,0]}><meshStandardMaterial color="#4d382a" roughness={.8} metalness={.05}/></Reflector><OrbitControls enableZoom={false} enablePan={false} minPolarAngle={Math.PI*.3} maxPolarAngle={Math.PI*.7}/></Canvas>; }
